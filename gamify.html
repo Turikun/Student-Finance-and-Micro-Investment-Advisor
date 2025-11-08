@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinSmart – Gamification Hub</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f9f9f9;
+      color: #333;
+    }
+
+    .container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 220px;
+      background: #e5e7eb;
+      padding: 20px;
+      border-right: 1px solid #ccc;
+    }
+
+    .sidebar h2 {
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+      color: #10B981;
+    }
+
+    .sidebar a {
+      display: block;
+      color: #1E3A8A;
+      text-decoration: none;
+      margin: 10px 0;
+      font-weight: bold;
+    }
+
+    .sidebar a:hover {
+      text-decoration: underline;
+    }
+
+    .main {
+      flex: 1;
+      padding: 30px;
+    }
+
+    .main h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 2rem;
+      background: linear-gradient(to right, #10B981, #FACC15);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .badge-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      margin-bottom: 40px;
+    }
+
+    .badge {
+      background: white;
+      width: 180px;
+      padding: 15px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      text-align: center;
+      font-weight: bold;
+      color: #1E3A8A;
+    }
+
+    .badge.locked {
+      opacity: 0.5;
+      color: #999;
+    }
+
+    .leaderboard {
+      max-width: 600px;
+      margin: 0 auto 40px;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .leaderboard h2 {
+      text-align: center;
+      color: #1E3A8A;
+      margin-bottom: 15px;
+    }
+
+    .leaderboard ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .leaderboard li {
+      padding: 10px;
+      border-bottom: 1px solid #eee;
+      font-weight: bold;
+    }
+
+    .challenge {
+      max-width: 600px;
+      margin: 0 auto;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .challenge h2 {
+      text-align: center;
+      color: #1E3A8A;
+      margin-bottom: 15px;
+    }
+
+    .progress-bar {
+      background: #e5e7eb;
+      border-radius: 20px;
+      overflow: hidden;
+      height: 20px;
+      margin-top: 10px;
+    }
+
+    .progress {
+      background: #10B981;
+      height: 100%;
+      width: 60%;
+      transition: width 0.3s ease;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #e5e7eb;
+      color: #333;
+      border-top: 1px solid #ccc;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        text-align: center;
+        border-right: none;
+        border-bottom: 1px solid #ccc;
+      }
+
+      .badge-grid {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>💰 FinSmart</h2>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="tracker.html">Expense Tracker</a>
+      <a href="investments.html">Investments</a>
+      <a href="risk.html">Risk Profiler</a>
+      <a href="gamify.html">Gamification</a>
+      <a href="settings.html">Settings</a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <h1>🏆 Gamification Hub</h1>
+
+      <!-- Badges -->
+      <div class="badge-grid">
+        <div class="badge">💡 Budget Boss</div>
+        <div class="badge">📈 First Investment</div>
+        <div class="badge locked">🔒 Consistent Saver</div>
+        <div class="badge locked">🔒 Risk Master</div>
+      </div>
+
+      <!-- Leaderboard -->
+      <div class="leaderboard">
+        <h2>Top Savers This Week</h2>
+        <ul>
+          <li>🥇 Priya – ₹2,500 saved</li>
+          <li>🥈 Arjun – ₹2,100 saved</li>
+          <li>🥉 Neha – ₹1,800 saved</li>
+        </ul>
+      </div>
+
+      <!-- Weekly Challenge -->
+      <div class="challenge">
+        <h2>Weekly Challenge</h2>
+        <p>Spend less than ₹500 on wants this week to unlock the “Smart Spender” badge!</p>
+        <div class="progress-bar">
+          <div class="progress" style="width: 60%;"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer>
+    <p>© 2025 FinSmart | Empowering Student Finance</p>
+  </footer>
+
+</body>
+</html>
+```
+
+---
+
+This page is ready for:
+- Dynamic badge unlocking  
+- Real-time leaderboard updates  
+- Challenge tracking with backend integration
+
+Want to add confetti animations, badge unlock sounds, or a personal progress dashboard next? Let’s make it unforgettable.

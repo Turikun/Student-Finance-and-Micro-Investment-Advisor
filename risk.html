@@ -1,0 +1,262 @@
+Here’s your complete **`risk.html`** page, Sahana — designed to match your FinSmart aesthetic and help students understand their financial risk profile in a clear, engaging way.
+
+---
+
+### ✅ Features Included:
+- Sidebar with soft grey styling  
+- Centered heading: “Risk Profiler”  
+- Visual badge (Low/Medium/High Risk)  
+- Explanation based on profile  
+- Simple questionnaire (optional)  
+- Responsive layout
+
+---
+
+### 💻 Full Inline `risk.html`
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinSmart – Risk Profiler</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f9f9f9;
+      color: #333;
+    }
+
+    .container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 220px;
+      background: #e5e7eb;
+      padding: 20px;
+      border-right: 1px solid #ccc;
+    }
+
+    .sidebar h2 {
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+      color: #10B981;
+    }
+
+    .sidebar a {
+      display: block;
+      color: #1E3A8A;
+      text-decoration: none;
+      margin: 10px 0;
+      font-weight: bold;
+    }
+
+    .sidebar a:hover {
+      text-decoration: underline;
+    }
+
+    .main {
+      flex: 1;
+      padding: 30px;
+    }
+
+    .main h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 2rem;
+      background: linear-gradient(to right, #10B981, #FACC15);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .profile-card {
+      max-width: 600px;
+      margin: 0 auto 40px;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-weight: bold;
+      font-size: 1.2rem;
+      margin-bottom: 15px;
+    }
+
+    .low-risk {
+      background: #D1FAE5;
+      color: #065F46;
+    }
+
+    .medium-risk {
+      background: #FEF3C7;
+      color: #92400E;
+    }
+
+    .high-risk {
+      background: #FECACA;
+      color: #991B1B;
+    }
+
+    .description {
+      font-size: 1rem;
+      color: #555;
+    }
+
+    .quiz {
+      max-width: 600px;
+      margin: 0 auto;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .quiz label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: bold;
+    }
+
+    .quiz input,
+    .quiz select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+
+    .quiz button {
+      background: #10B981;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .quiz button:hover {
+      background: #0f9d6e;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #e5e7eb;
+      color: #333;
+      border-top: 1px solid #ccc;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        text-align: center;
+        border-right: none;
+        border-bottom: 1px solid #ccc;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>💰 FinSmart</h2>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="tracker.html">Expense Tracker</a>
+      <a href="investments.html">Investments</a>
+      <a href="risk.html">Risk Profiler</a>
+      <a href="settings.html">Settings</a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <h1>🛡️ Risk Profiler</h1>
+
+      <!-- Risk Badge Display -->
+      <div class="profile-card">
+        <div class="badge low-risk">Low Risk</div>
+        <p class="description">
+          Based on your consistent savings and moderate spending habits, you're categorized as a low-risk investor. You prefer stability and long-term growth over high returns.
+        </p>
+      </div>
+
+      <!-- Optional Quiz -->
+      <div class="quiz">
+        <h2 style="text-align:center; color:#1E3A8A;">Want to Reassess Your Profile?</h2>
+        <label for="income">Monthly Income (₹)</label>
+        <input type="number" id="income" />
+
+        <label for="spending">Average Monthly Spending (₹)</label>
+        <input type="number" id="spending" />
+
+        <label for="savings">Current Savings (₹)</label>
+        <input type="number" id="savings" />
+
+        <button onclick="assessRisk()">Assess Risk</button>
+        <div id="riskResult" style="margin-top:15px; font-weight:bold;"></div>
+      </div>
+    </main>
+  </div>
+
+  <footer>
+    <p>© 2025 FinSmart | Empowering Student Finance</p>
+  </footer>
+
+  <script>
+    function assessRisk() {
+      const income = parseFloat(document.getElementById('income').value);
+      const spending = parseFloat(document.getElementById('spending').value);
+      const savings = parseFloat(document.getElementById('savings').value);
+      const result = document.getElementById('riskResult');
+
+      if (isNaN(income) || isNaN(spending) || isNaN(savings)) {
+        result.textContent = "Please enter valid numbers.";
+        return;
+      }
+
+      const savingsRate = savings / income;
+      const spendRatio = spending / income;
+
+      if (savingsRate > 0.3 && spendRatio < 0.6) {
+        result.textContent = "🛡️ You are a Low-Risk investor.";
+        result.style.color = "#065F46";
+      } else if (savingsRate > 0.15 && spendRatio < 0.75) {
+        result.textContent = "⚖️ You are a Medium-Risk investor.";
+        result.style.color = "#92400E";
+      } else {
+        result.textContent = "🔥 You are a High-Risk investor.";
+        result.style.color = "#991B1B";
+      }
+    }
+  </script>
+
+</body>
+</html>
+```
+
+---
+
+This page is ready for:
+- ML-based clustering (K-Means/DBSCAN)  
+- Personalized tips based on risk level  
+- Integration with investment suggestions
+
+Want to add animated badge transitions, save results to backend, or show comparison graphs next? I’m here to help you build it out beautifully.

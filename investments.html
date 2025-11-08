@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinSmart – Micro-Investment Advisor</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f9f9f9;
+      color: #333;
+    }
+
+    .container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 220px;
+      background: #e5e7eb;
+      padding: 20px;
+      border-right: 1px solid #ccc;
+    }
+
+    .sidebar h2 {
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+      color: #10B981;
+    }
+
+    .sidebar a {
+      display: block;
+      color: #1E3A8A;
+      text-decoration: none;
+      margin: 10px 0;
+      font-weight: bold;
+    }
+
+    .sidebar a:hover {
+      text-decoration: underline;
+    }
+
+    .main {
+      flex: 1;
+      padding: 30px;
+    }
+
+    .main h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 2rem;
+      background: linear-gradient(to right, #10B981, #FACC15);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .investment-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background: white;
+      width: 280px;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      color: #1E3A8A;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    .calculator {
+      max-width: 500px;
+      margin: 0 auto;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .calculator label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: bold;
+    }
+
+    .calculator input,
+    .calculator select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+
+    .calculator button {
+      background: #10B981;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .calculator button:hover {
+      background: #0f9d6e;
+    }
+
+    .result {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #065F46;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #e5e7eb;
+      color: #333;
+      border-top: 1px solid #ccc;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        text-align: center;
+        border-right: none;
+        border-bottom: 1px solid #ccc;
+      }
+
+      .investment-grid {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>💰 FinSmart</h2>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="tracker.html">Expense Tracker</a>
+      <a href="investments.html">Investments</a>
+      <a href="settings.html">Settings</a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <h1>📈 Micro-Investment Advisor</h1>
+
+      <!-- Investment Options -->
+      <div class="investment-grid">
+        <div class="card">
+          <h3>💰 Gold Bonds</h3>
+          <p>Government-backed, low-risk investment with ~6.5% annual return. Ideal for conservative savers.</p>
+        </div>
+        <div class="card">
+          <h3>📈 Mutual Funds</h3>
+          <p>Diversified portfolio with moderate risk. Returns vary between 8–10% annually depending on fund type.</p>
+        </div>
+        <div class="card">
+          <h3>🏦 Recurring Deposits</h3>
+          <p>Fixed monthly deposits with guaranteed returns. Great for disciplined saving habits.</p>
+        </div>
+      </div>
+
+      <!-- Return Simulator -->
+      <div class="calculator">
+        <h2 style="text-align:center; color:#1E3A8A;">Simulate Future Returns</h2>
+        <label for="amount">Monthly Investment (₹)</label>
+        <input type="number" id="amount" placeholder="e.g. 1000" />
+
+        <label for="years">Duration (Years)</label>
+        <input type="number" id="years" placeholder="e.g. 3" />
+
+        <label for="rate">Expected Annual Return (%)</label>
+        <select id="rate">
+          <option value="6.5">Gold Bonds – 6.5%</option>
+          <option value="8">Mutual Funds – 8%</option>
+          <option value="5.5">Recurring Deposit – 5.5%</option>
+        </select>
+
+        <button onclick="calculateReturns()">Calculate</button>
+        <div class="result" id="result"></div>
+      </div>
+    </main>
+  </div>
+
+  <footer>
+    <p>© 2025 FinSmart | Empowering Student Finance</p>
+  </footer>
+
+  <script>
+    function calculateReturns() {
+      const amount = parseFloat(document.getElementById('amount').value);
+      const years = parseFloat(document.getElementById('years').value);
+      const rate = parseFloat(document.getElementById('rate').value);
+
+      if (isNaN(amount) || isNaN(years) || isNaN(rate)) {
+        document.getElementById('result').textContent = "Please enter valid inputs.";
+        return;
+      }
+
+      const months = years * 12;
+      const monthlyRate = rate / 12 / 100;
+      let futureValue = 0;
+
+      for (let i = 0; i < months; i++) {
+        futureValue = (futureValue + amount) * (1 + monthlyRate);
+      }
+
+      document.getElementById('result').textContent = `Estimated Future Value: ₹${futureValue.toFixed(2)}`;
+    }
+  </script>
+
+</body>
+</html>

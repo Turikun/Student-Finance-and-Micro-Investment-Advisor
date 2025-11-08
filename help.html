@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinSmart – Help Center</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f9f9f9;
+      color: #333;
+    }
+
+    .container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 220px;
+      background: #e5e7eb;
+      padding: 20px;
+      border-right: 1px solid #ccc;
+    }
+
+    .sidebar h2 {
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+      color: #10B981;
+    }
+
+    .sidebar a {
+      display: block;
+      color: #1E3A8A;
+      text-decoration: none;
+      margin: 10px 0;
+      font-weight: bold;
+    }
+
+    .sidebar a:hover {
+      text-decoration: underline;
+    }
+
+    .main {
+      flex: 1;
+      padding: 30px;
+    }
+
+    .main h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 2rem;
+      background: linear-gradient(to right, #10B981, #FACC15);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .faq, .contact-form {
+      max-width: 700px;
+      margin: 0 auto 40px;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .faq h3 {
+      font-size: 1.4rem;
+      color: #1E3A8A;
+      margin-bottom: 20px;
+    }
+
+    .faq h4 {
+      margin-top: 20px;
+      color: #10B981;
+    }
+
+    .faq p {
+      margin-bottom: 10px;
+    }
+
+    .contact-form h3 {
+      font-size: 1.4rem;
+      color: #1E3A8A;
+      margin-bottom: 20px;
+    }
+
+    .contact-form label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: #1E3A8A;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    .contact-form button {
+      background: #10B981;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .contact-form button:hover {
+      background: #0f9d6e;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #e5e7eb;
+      color: #333;
+      border-top: 1px solid #ccc;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        text-align: center;
+        border-right: none;
+        border-bottom: 1px solid #ccc;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>💰 FinSmart</h2>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="tracker.html">Expense Tracker</a>
+      <a href="investments.html">Investments</a>
+      <a href="risk.html">Risk Profiler</a>
+      <a href="gamify.html">Gamification</a>
+      <a href="reports.html">Reports</a>
+      <a href="settings.html">Settings</a>
+      <a href="help.html">Help</a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <h1>🆘 Help Center</h1>
+
+      <!-- FAQ Section -->
+      <section class="faq">
+        <h3>📌 Frequently Asked Questions</h3>
+
+        <h4>How do I track my expenses?</h4>
+        <p>Go to the Expense Tracker page and enter your daily spending. You’ll see summaries and trends instantly.</p>
+
+        <h4>How do I create a budget?</h4>
+        <p>Visit the Expense Tracker page and click “Create Budget.” You can set monthly limits by category and receive alerts when you’re close to overspending.</p>
+
+        <h4>Can I link my bank account?</h4>
+        <p>Currently, FinSmart does not support direct bank integration. However, you can manually log transactions or import CSV files from your bank.</p>
+
+        <h4>What are Risk Profile Badges?</h4>
+        <p>These badges reflect your investment style — conservative, balanced, or aggressive — based on your answers in the Risk Profiler.</p>
+
+        <h4>How does gamification work?</h4>
+        <p>You earn badges and points for completing financial goals, tracking expenses, and saving consistently. It’s designed to make finance fun and rewarding!</p>
+
+        <h4>Is my data secure?</h4>
+        <p>Yes. FinSmart uses encrypted storage and follows best practices for data privacy. We never share your information without consent.</p>
+
+        <h4>Can I customize my dashboard?</h4>
+        <p>Absolutely! You can toggle widgets like charts, alerts, and investment cards in the Settings page under “Dashboard Preferences.”</p>
+
+        <h4>Need more help?</h4>
+        <p>Use the contact form below or email us at <strong>support@finsmart.in</strong></p>
+      </section>
+
+      <!-- Contact Form -->
+      <section class="contact-form">
+        <h3>Contact Support</h3>
+        <form>
+          <label for="name">Your Name</label>
+          <input type="text" id="name" placeholder="Sahana R." />
+
+          <label for="email">Your Email</label>
+          <input type="email" id="email" placeholder="you@example.com" />
+
+          <label for="message">Your Message</label>
+          <textarea id="message" rows="5" placeholder="Describe your issue or question..."></textarea>
+
+          <button type="button" onclick="submitHelp()">Submit Request</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <p>© 2025 FinSmart | Empowering Student Finance</p>
+  </footer>
+
+  <script>
+    function submitHelp() {
+      alert("📨 Your message has been sent! We'll get back to you shortly.");
+    }
+  </script>
+
+</body>
+</html>

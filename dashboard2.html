@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinSmart Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f9f9f9;
+      color: #333;
+    }
+
+    .container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      background: #e5e7eb;
+      color: #333;
+      padding: 20px;
+      border-right: 1px solid #ccc;
+    }
+
+    .sidebar h2 {
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+      color: #10B981;
+    }
+
+    .sidebar a {
+      display: block;
+      color: #1E3A8A;
+      text-decoration: none;
+      margin: 10px 0;
+      font-weight: bold;
+    }
+
+    .sidebar a:hover {
+      text-decoration: underline;
+    }
+
+    /* Main Content */
+    .main {
+      flex: 1;
+      padding: 30px;
+    }
+
+    .main h1 {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 2rem;
+      background: linear-gradient(to right, #10B981, #FACC15);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .dashboard-row {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background: white;
+      flex: 1;
+      min-width: 280px;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .card h3 {
+      margin-bottom: 15px;
+      color: #1E3A8A;
+      font-size: 1.2rem;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 8px;
+    }
+
+    canvas {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .investment-card,
+    .alert-card {
+      background: #F3F4F6;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+
+    .alert-card.warning {
+      background: #FEF3C7;
+      color: #92400E;
+    }
+
+    .alert-card.success {
+      background: #D1FAE5;
+      color: #065F46;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 20px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      background: #D1FAE5;
+      color: #065F46;
+    }
+
+    .score-meter {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #10B981;
+      margin-bottom: 10px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #e5e7eb;
+      color: #333;
+      border-top: 1px solid #ccc;
+    }
+
+    @media (max-width: 768px) {
+      .dashboard-row {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        text-align: center;
+        border-right: none;
+        border-bottom: 1px solid #ccc;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>💰 FinSmart</h2>
+      <a href="index.html">Home</a>
+      <a href="tracker.html">Expense Tracker</a>
+      <a href="investments.html">Investments</a>
+      <a href="settings.html">Settings</a>
+    </aside>
+
+    <!-- Main Dashboard -->
+    <main class="main">
+      <h1>📊 Dashboard Overview</h1>
+
+      <!-- Top Row -->
+      <div class="dashboard-row">
+        <div class="card">
+          <h3>Expense Breakdown</h3>
+          <canvas id="expenseChart"></canvas>
+        </div>
+        <div class="card">
+          <h3>Monthly Spending Trend</h3>
+          <canvas id="trendChart"></canvas>
+        </div>
+        <div class="card">
+          <h3>Micro-Investment Suggestions</h3>
+          <div class="investment-card">
+            <strong>💰 Gold Bonds</strong><br>Low-risk, 6.5% annual return.
+          </div>
+          <div class="investment-card">
+            <strong>📈 Mutual Funds</strong><br>Moderate risk, 8–10% annual return.
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Row -->
+      <div class="dashboard-row">
+        <div class="card">
+          <h3>Budget Alerts</h3>
+          <div class="alert-card warning">⚠️ You're close to exceeding your food budget!</div>
+          <div class="alert-card success">✅ Great job staying under your transport budget!</div>
+        </div>
+        <div class="card">
+          <h3>Risk Profile</h3>
+          <div class="badge">🛡️ Low Risk</div>
+          <p>You’re categorized as a low-risk investor based on your habits.</p>
+        </div>
+        <div class="card">
+          <h3>Financial Health Score</h3>
+          <div class="score-meter">💡 78 / 100</div>
+          <p>You're doing well! Keep tracking expenses and investing wisely.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer>
+    <p>© 2025 FinSmart | Empowering Student Finance</p>
+  </footer>
+
+  <script>
+    // Expense Pie Chart
+    const expenseCtx = document.getElementById('expenseChart').getContext('2d');
+    new Chart(expenseCtx, {
+      type: 'pie',
+      data: {
+        labels: ['Needs', 'Wants', 'Savings'],
+        datasets: [{
+          data: [55, 30, 15],
+          backgroundColor: ['#10B981', '#FACC15', '#1E3A8A']
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            position: 'bottom'
+          }
+        }
+      }
+    });
+
+    // Monthly Trend Line Chart
+    const trendCtx = document.getElementById('trendChart').getContext('2d');
+    new Chart(trendCtx, {
+      type: 'line',
+      data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May'],
+        datasets: [{
+          label: 'Monthly Expenses (₹)',
+          data: [3200, 2900, 3100, 2800, 2600],
+          borderColor: '#1E3A8A',
+          backgroundColor: 'rgba(30,58,138,0.1)',
+          fill: true,
+          tension: 0.3
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            display: false
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: false
+          }
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>

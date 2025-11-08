@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinSmart – Onboarding</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f9f9f9;
+      color: #333;
+    }
+
+    .container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 220px;
+      background: #e5e7eb;
+      padding: 20px;
+      border-right: 1px solid #ccc;
+    }
+
+    .sidebar h2 {
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+      color: #10B981;
+    }
+
+    .sidebar a {
+      display: block;
+      color: #1E3A8A;
+      text-decoration: none;
+      margin: 10px 0;
+      font-weight: bold;
+    }
+
+    .sidebar a:hover {
+      text-decoration: underline;
+    }
+
+    .main {
+      flex: 1;
+      padding: 30px;
+    }
+
+    .main h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 2rem;
+      background: linear-gradient(to right, #10B981, #FACC15);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .form-step {
+      max-width: 600px;
+      margin: 0 auto;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .form-step label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: bold;
+    }
+
+    .form-step input,
+    .form-step select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+
+    .form-step button {
+      background: #10B981;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .form-step button:hover {
+      background: #0f9d6e;
+    }
+
+    .progress-bar {
+      background: #e5e7eb;
+      border-radius: 20px;
+      overflow: hidden;
+      height: 20px;
+      margin: 20px auto;
+      max-width: 600px;
+    }
+
+    .progress {
+      background: #10B981;
+      height: 100%;
+      width: 33%;
+      transition: width 0.3s ease;
+    }
+
+    .preview {
+      margin-top: 20px;
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #e5e7eb;
+      color: #333;
+      border-top: 1px solid #ccc;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        text-align: center;
+        border-right: none;
+        border-bottom: 1px solid #ccc;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>💰 FinSmart</h2>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="tracker.html">Expense Tracker</a>
+      <a href="investments.html">Investments</a>
+      <a href="risk.html">Risk Profiler</a>
+      <a href="gamify.html">Gamification</a>
+      <a href="onboarding.html">Onboarding</a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <h1>👋 Welcome to FinSmart</h1>
+
+      <div class="progress-bar">
+        <div class="progress" id="progress"></div>
+      </div>
+
+      <div class="form-step" id="step1">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" />
+
+        <label for="goal">Primary Financial Goal</label>
+        <select id="goal">
+          <option value="">Select</option>
+          <option value="Save for college">Save for college</option>
+          <option value="Build emergency fund">Build emergency fund</option>
+          <option value="Start investing">Start investing</option>
+        </select>
+
+        <button onclick="nextStep()">Next</button>
+      </div>
+
+      <div class="form-step" id="step2" style="display:none;">
+        <label for="income">Monthly Income (₹)</label>
+        <input type="number" id="income" />
+
+        <label for="spending">Average Monthly Spending (₹)</label>
+        <input type="number" id="spending" />
+
+        <button onclick="nextStep()">Next</button>
+      </div>
+
+      <div class="form-step" id="step3" style="display:none;">
+        <label for="risk">Risk Comfort Level</label>
+        <select id="risk">
+          <option value="">Select</option>
+          <option value="Low">Low</option>
+          <option value="Medium">Medium</option>
+          <option value="High">High</option>
+        </select>
+
+        <button onclick="finishSetup()">Finish</button>
+        <div class="preview" id="preview"></div>
+      </div>
+    </main>
+  </div>
+
+  <footer>
+    <p>© 2025 FinSmart | Empowering Student Finance</p>
+  </footer>
+
+  <script>
+    let currentStep = 1;
+
+    function nextStep() {
+      document.getElementById(`step${currentStep}`).style.display = "none";
+      currentStep++;
+      document.getElementById(`step${currentStep}`).style.display = "block";
+      document.getElementById("progress").style.width = `${currentStep * 33}%`;
+    }
+
+    function finishSetup() {
+      const name = document.getElementById("name").value;
+      const goal = document.getElementById("goal").value;
+      const income = document.getElementById("income").value;
+      const spending = document.getElementById("spending").value;
+      const risk = document.getElementById("risk").value;
+
+      const preview = `
+        <strong>Welcome, ${name}!</strong><br>
+        Goal: ${goal}<br>
+        Monthly Income: ₹${income}<br>
+        Spending: ₹${spending}<br>
+        Risk Level: ${risk}
+      `;
+      document.getElementById("preview").innerHTML = preview;
+    }
+  </script>
+
+</body>
+</html>

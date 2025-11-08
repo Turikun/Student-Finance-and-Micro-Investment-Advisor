@@ -1,0 +1,355 @@
+<!-- Files referenced/used by this page:
+ - images/finance-img.png    (background image used in .hero)
+ - signup.html               (linked from header and "Get Started" button)
+ - signin.html               (linked from header)
+No external CSS/JS/fonts are referenced — styles and the small script are inline in this file. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinSmart - AI Student Finance Advisor</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #fff;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: rgba(0, 0, 0, 0.85);
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .logo {
+      color: #fff;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    nav a {
+      margin: 0 10px;
+      color: #fff;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #FACC15;
+    }
+
+    .btn {
+      background: #10B981;
+      padding: 8px 15px;
+      border-radius: 6px;
+      color: white;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    section {
+      padding: 60px 20px;
+      text-align: center;
+      scroll-margin-top: 80px;
+    }
+
+    section h2 {
+      font-size: 1.8rem;
+      margin-bottom: 30px;
+      color: #1E3A8A;
+    }
+
+    .hero {
+      position: relative;
+      height: 100vh;
+      background: url('images/finance-img.png') no-repeat center center/cover;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      text-align: center;
+      padding: 0 20px 120px;
+      color: white;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 0;
+    }
+
+    .hero > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 6vw, 4.5rem);
+      font-weight: 800;
+      letter-spacing: 1px;
+      background: linear-gradient(to right, #FACC15, #10B981);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5);
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 2rem;
+      margin-bottom: 30px;
+      background: linear-gradient(to right, #084427, #070f0c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 600;
+    }
+
+    .hero .btn {
+      background: linear-gradient(to right, #10B981, #48ecaa);
+      color: white;
+      font-size: 18px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    .features-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 25px;
+      padding-bottom: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      width: 230px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #555;
+    }
+
+    form {
+      max-width: 500px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    form label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: bold;
+    }
+
+    form input,
+    form textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+
+    form button {
+      display: block;
+      margin: 0 auto;
+      background: #10B981;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    form button:hover {
+      background: #0f9d6e;
+    }
+
+    footer {
+      background: #1E3A8A;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .features-row {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .hero {
+        padding-bottom: 80px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">💰 FinSmart</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#features">Features</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="signup.html" class="btn">Sign Up</a>
+      <a href="signin.html" class="btn" style="margin-left:10px;">Sign In</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Manage. Save. Grow.</h1>
+      <p>Your AI-powered finance advisor for smarter student living.</p>
+      <a href="signup.html" class="btn" id="getStartedBtn">Get Started</a>
+    </div>
+  </section>
+
+  <section id="features" style="background: #f9f9f9;">
+    <h2>Features at a Glance</h2>
+    <div class="features-row">
+      <div class="card">
+        <h3>📊 Expense Tracking</h3>
+        <p>Monitor daily spending and categorize into needs, wants, and savings.</p>
+      </div>
+      <div class="card">
+        <h3>💡 Smart Suggestions</h3>
+        <p>AI recommends safe micro-investments like bonds & mutual funds.</p>
+      </div>
+      <div class="card">
+        <h3>📈 Future Planning</h3>
+        <p>Visualize your financial growth with AI-powered forecasting.</p>
+      </div>
+      <div class="card">
+        <h3>🏆 Gamification</h3>
+        <p>Unlock badges and compete on leaderboards for disciplined savings.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About FinSmart</h2>
+    <div class="features-row" style="justify-content: center;">
+      <div class="card" style="max-width: 500px;">
+        <h3>🎯 Our Mission</h3>
+        <p>FinSmart empowers students with smart financial habits. Whether you're budgeting for groceries or planning investments, our AI advisor helps you make informed decisions with ease.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="background: #eef2f7;">
+    <h2>Contact Us</h2>
+    <form>
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" required />
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required />
+
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="5" required></textarea>
+
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 FinSmart | AI Student Finance Advisor</p>
+  </footer>
+
+  <!-- JS Demo -->
+  <script>
+      const form = document.querySelector('form');
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault(); // Prevent the form from reloading the page
+
+        const fullName = document.getElementById('fullname').value;
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+
+        try {
+          const response = await fetch('http://localhost:5000/api/auth/register', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              fullname: fullName,
+              email: email,
+              password: password
+            })
+          });
+
+          const data = await response.json();
+
+          if (!response.ok) {
+            // If the server responded with an error (e.g., user already exists)
+            throw new Error(data.msg || 'Something went wrong');
+          }
+
+          // Registration was successful!
+          alert('Sign up successful! You can now sign in.');
+          
+          // You can store the token and redirect the user
+          // localStorage.setItem('token', data.token);
+          // window.location.href = 'signin.html'; // Redirect to sign in page
+
+        } catch (error) {
+          console.error('Registration failed:', error);
+          alert('Registration failed: ' + error.message);
+        }
+      });
+    </script>
+  </div>
+</body>
+</html> 
+

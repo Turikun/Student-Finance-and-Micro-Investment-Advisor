@@ -1,0 +1,164 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinSmart Features</title>
+  <style>
+    :root {
+      --bg: #fdfdfc;
+      --card-bg: #ffffff;
+      --text: #1c1c1c;
+      --accent: #00796b; /* Muted emerald */
+      --shadow: rgba(0, 0, 0, 0.05);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+    }
+
+    header {
+      background-color: var(--accent);
+      color: white;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    section {
+      padding: 3rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 1.8rem;
+      margin-bottom: 2.5rem;
+      color: var(--accent);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+
+    .feature-card {
+      background-color: var(--card-bg);
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px var(--shadow);
+      text-align: left;
+      transition: transform 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .feature-icon {
+      width: 40px;
+      height: 40px;
+      margin-bottom: 1rem;
+      fill: var(--accent);
+    }
+
+    .feature-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-desc {
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    footer {
+      background-color: var(--accent);
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 768px) {
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>FinSmart Features</h1>
+    <p>Tools that empower your financial journey</p>
+  </header>
+
+  <section>
+    <h2>What You Can Do</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <svg class="feature-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path d="M3 3h18v2H3V3zm0 5h12v2H3V8zm0 5h18v2H3v-2zm0 5h12v2H3v-2z"/>
+        </svg>
+        <div class="feature-title">Expense Tracking</div>
+        <div class="feature-desc">
+          Track your spending with categorized breakdowns, monthly summaries, and budget alerts.
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <svg class="feature-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+        </svg>
+        <div class="feature-title">Prediction</div>
+        <div class="feature-desc">
+          Use AI-powered forecasts to anticipate future expenses and savings trends.
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <svg class="feature-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zM11 13H7v-2h4v2zm1-10.93V5c0 1.1-.9 2-2 2H8v2h4v2h2V7c0-1.1.9-2 2-2h1.79c-.58-.13-1.17-.21-1.79-.21-4.08 0-7.44 3.05-7.93 7H11V2.07z"/>
+        </svg>
+        <div class="feature-title">Micro-Investments</div>
+        <div class="feature-desc">
+          Start small with curated investment suggestions based on your goals and risk profile.
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <svg class="feature-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path d="M12 17.27L18.18 21 16.54 13.97 22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+        </svg>
+        <div class="feature-title">Gamification</div>
+        <div class="feature-desc">
+          Earn badges, unlock milestones, and stay motivated through engaging financial challenges.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 FinSmart | Built for student success</p>
+  </footer>
+
+</body>
+</html>
